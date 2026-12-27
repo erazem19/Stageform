@@ -1,0 +1,9 @@
+.git
+.stageform
+.env
+.env.*
+node_modules
+dist
+coverage
+*.sqlite*
+*.tar

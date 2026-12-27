@@ -1,0 +1,14 @@
+services:
+  stageform:
+    image: stageform:latest
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5180:5180"
+    environment:
+      STAGEFORM_HOST_TOKEN: ${STAGEFORM_HOST_TOKEN:?Set STAGEFORM_HOST_TOKEN in .env}
+    volumes:
+      - stageform-data:/data
+
+volumes:
+  stageform-data:

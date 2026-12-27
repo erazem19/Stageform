@@ -1,0 +1,178 @@
+main {
+  --rail:clamp(332px,27vw,400px);
+  --foot:clamp(158px,19vh,196px);
+  grid-template:62px 52px minmax(0,1fr) var(--foot) / minmax(0,1fr) var(--rail);
+}
+header { padding:0 20px; gap:14px; min-width:0 }
+header .brand { font-size:20px; flex:none }
+header .brand svg { width:29px }
+header button { gap:7px; padding-inline:8px }
+button:disabled { opacity:.45 }
+button:enabled:active { filter:brightness(.92) }
+.event-picker { border-left:1px solid #3c414b; border-radius:0; padding:0 4px 0 18px; color:#d5dbe6; min-width:70px }
+.event-picker span,.song-title span,.event-title b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.event-picker svg,.song-title svg { flex:none }
+.event-picker svg:first-child { color:var(--accent); width:18px }
+.download, .primary, .show-modal .primary {
+  background:var(--accent); color:#102720; font-weight:650; padding:0 14px; min-height:34px;
+  font-size:13px; border:1px solid transparent; gap:7px
+}
+.download:hover,.primary:hover,.show-modal .primary:hover { color:#102720; background:#86f1d6 }
+.profile { padding:0; color:#c5cddb }
+.profile span { display:grid;place-items:center; background:#343148; border:1px solid #615779; color:#e4d9ff; border-radius:50%; width:32px; height:32px; font-size:14px; font-weight:650 }
+.profile svg { width:18px }
+.inspector { grid-row:2 / 5; grid-column:2; min-width:0; min-height:0; display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr) }
+.inspector .cast-panel { display:block }
+.expanded .inspector { display:none }
+.expanded { grid-template-columns: minmax(0,1fr); grid-template-rows:62px 52px 1fr 0 }
+.inspector aside { min-width:0; min-height:0 }
+.songbar { grid-row:2; grid-column:1; display:flex; align-items:center; padding:0 20px; border-bottom:1px solid var(--line); background:#171a21; gap:14px }
+.song-title { min-width:0; font-size:16px; font-weight:600; padding-block:5px; margin-right:auto }
+.song-title b { border-radius:6px; background:#243936; color:var(--accent); padding:4px 8px; font-size:12px; font-weight:600 }
+.song-title svg { color:var(--muted); width:16px }
+.save-state { display:flex; gap:6px; align-items:center; color:#adb8c6; font-size:12px; max-width:32%;overflow:hidden }
+.save-state svg { width:16px; color:var(--accent); flex:none }
+.secondary,.show-modal button:not(.primary,.close) {
+  padding:0 12px; height:34px; font-size:13px; color:#d9e0ec; background:#242831; border:1px solid #3b414d
+}
+.secondary:hover,.show-modal button:not(.primary,.close):hover { background:#303642; color:white }
+.viewport { grid-column:1; grid-row:3; min-height:0 }
+.viewport .reset { bottom:16px;left:16px; padding:9px 11px; font-size:12px }
+.views { left:16px; top:15px }
+.expand { top:15px; right:16px }
+.zoom { right:16px; bottom:16px }
+.hints { bottom:23px; font-size:11px; gap:14px }
+.detail { bottom:50px }
+.story,.start-song { grid-area:4/1; border-top:1px solid var(--line);background:#16191f }
+.start-song { display:flex; align-items:center; justify-content:center; gap:16px; padding:15px 24px }
+.start-icon { width:46px; height:46px; color:var(--accent); border:1px solid #395a57; background:#203534; display:grid; place-items:center; border-radius:12px;flex:none }
+.start-icon svg { width:24px; height:24px }
+.start-song h2 { font-size:17px }
+.start-song p { max-width:380px; margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.55 }
+.story { min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(310px,38%,456px); font-size:13px }
+.strip,.cue-description { padding:15px 18px; min-height:0;min-width:0;display:flex;flex-direction:column;gap:10px }
+.strip-heading,.cue-actions,.cue-list,.cue-description label,.dialog-actions,.inline-form,.song-entry,.event-title { display:flex; align-items:center;gap:8px }
+.strip-heading { gap:2px; min-height:27px }
+.strip-heading h3 { margin-right:auto; font-size:15px; gap:8px }
+.strip-heading button { width:28px;height:28px; color:#bec8d8 }
+.strip-heading button:hover { color:var(--accent); background:#2b3038 }
+.strip-heading svg, .secondary svg,.primary svg { width:16px; height:16px }
+.strip-heading button:last-child:hover { color:#ffadaf }
+.cue-list { flex:1; min-height:0; padding:2px 0 5px;overflow-x:auto; scrollbar-width:thin; scrollbar-color:#3e4550 transparent }
+.empty-strip { width:100%; min-height:70px; border:1px dashed #3f4552; height:100%; display:flex; align-items:center; justify-content:center; gap:10px; padding:10px; border-radius:9px; color:var(--muted) }
+.empty-strip svg { flex:none; width:24px;height:24px }
+.cue { flex:none; position:relative; border:2px solid #353945; background:#10141a; border-radius:9px; overflow:hidden; height:100%; aspect-ratio:1.8; max-width:190px }
+.cue img { width:100%; height:100%; object-fit:cover }
+.cue span { position:absolute; top:4px; left:4px; font-size:11px;font-weight:650;color:white; border-radius:4px;padding:3px 6px; background:#0b0e16ce }
+.cue[aria-pressed=true] { border-color:var(--accent) }
+.cue[aria-pressed=true] span { background:var(--accent);color:#152425 }
+.cue-description { border-left:1px solid var(--line); gap:8px }
+.cue-description label { font-size:14px; font-weight:610 }
+.cue-description label span { font-size:11px; color:#f6cb83; font-weight:500; margin-left:auto }
+.cue-description textarea,.show-modal input {
+  border-radius:7px; border:1px solid #3a404b; padding:9px 11px; font:inherit; line-height:1.35;
+  width:100%;color:#eaf1fa; background:#101319; resize:none;min-width:0; min-height:0
+}
+.cue-description textarea { flex:1 }
+.cue-description textarea:read-only { border:0; background:none; padding:0; line-height:1.5 }
+textarea:focus,.show-modal input:focus { outline:1px solid var(--accent) }
+.cue-actions { justify-content:flex-end }
+.cue-actions button { padding-inline:10px; font-size:12px; min-height:32px; height:32px }
+.cue-actions .primary { flex:1 }
+.cue-actions .secondary { flex:1 }
+.cue-actions svg { width:15px }
+.show-modal { width:min(580px,95vw); max-height:90dvh; box-shadow:0 26px 90px #0009 }
+.show-modal::backdrop { background:#06090fc2; backdrop-filter:blur(4px) }
+.show-modal h2 { font-size:22px; margin:0 0 15px }
+.show-modal p { margin:12px 0 18px; color:#b8c2d0; line-height:1.5 }
+.show-modal label { display:grid; gap:9px; font-weight:500 }
+.show-modal .join { display:grid; gap:22px; margin-top:22px }
+.show-modal input { font-weight:400; height:40px }
+.show-modal .join button { min-height:40px }
+.show-modal[aria-label="Join the stage"] { width:min(410px,94vw) }
+.dialog-actions { margin-top:18px; gap:10px;flex-wrap:wrap }
+.show-modal .logout { margin-top:24px }
+.show-modal .event-title { color:#c1cbd9; font-size:16px; margin-bottom:12px }
+.show-modal .song-list { display:grid; gap:6px; margin-top:15px }
+.show-modal .song-entry { border:1px solid #313741; border-radius:9px; padding:8px; gap:3px }
+.show-modal .song-entry[data-current=true] { border-color:#3f7b70; background:#17322e }
+.show-modal .song-entry button,.show-modal .event-title button:not(.primary),.inline-form button:not(.primary) {
+  padding:5px 7px; border:none; background:none; color:var(--muted); height:auto; min-height:32px; white-space:normal
+}
+.show-modal .song-entry svg,.event-title svg,.inline-form svg { width:16px;height:16px; flex:none }
+.show-modal .song-pick { flex:1; min-width:0; justify-content:flex-start; text-align:left }
+.song-entry strong { width:20px; color:var(--muted); flex:none }
+.song-entry span { flex:1; min-width:0; overflow-wrap:anywhere; color:white; font-size:14px; font-weight:550 }
+.song-entry em { display:flex; align-items:center; color:#ffc27b; font-size:12px; font-style:normal; gap:5px; margin-top:5px }
+.song-list .primary { justify-self:start; margin-top:10px }
+.inline-form { width:100%; margin-block:6px }
+.inline-form input { flex:1 }
+.song-list .inline-form .primary { margin:0 }
+.song-list summary { cursor:pointer; padding:12px 0; color:var(--muted) }
+.problem, .capturing { position:fixed; z-index:12; left:50%;top:76px;transform:translateX(-50%);background:#44252a; border:1px solid #815056; border-radius:12px; padding:12px 18px;display:flex; align-items:center;gap:14px; max-width:95vw }
+.capturing { background:#152826; border-color:#3f7769; inset:0; transform:none; max-width:none; border:none;border-radius:0; justify-content:center;background:#090e1577;pointer-events:auto }
+[role=alert] { color:#ffa3a8 }
+[disabled] { cursor:default; opacity:.5 }
+[inert] { opacity:.67 }
+[aria-pressed=true].cast { color:var(--accent) }
+@media(max-height:820px) {
+  main { grid-template-rows:55px 45px minmax(0,1fr) 145px }
+  .strip,.cue-description { padding:10px 14px;gap:6px }
+  .views {top:11px;left:12px}
+  .views button {height:29px;padding-inline:10px}
+  .expand {top:11px;right:12px;width:39px;height:39px}
+  .zoom button {width:34px;height:34px}
+  .hints {bottom:18px}
+  .detail {bottom:43px}
+}
+@media(max-width:1180px) {
+  header { gap:7px; padding-inline:14px }
+  header .notes,header .setup span,header .cast span {font-size:0;gap:0}
+  header .notes,header .setup,header .cast {padding-inline:7px}
+  .hints,.start-icon {display:none}
+}
+@media(max-width:980px) {
+  .event-picker span {max-width:110px}
+  header .settings,header .download span {font-size:0;gap:0}
+  .story { grid-template-columns:minmax(0,1fr) min(49%,300px) }
+  .strip,.cue-description { padding-inline:10px }
+  .strip-heading {flex-wrap:wrap;height:auto}
+  .strip-heading button {width:22px}
+  .cue-actions {gap:4px}
+  .cue-actions button {padding:0 5px;font-size:11px;gap:3px}
+  .cue-list {min-height:57px}
+  .start-song { gap:9px; padding:12px; flex-wrap:wrap; align-content:center }
+  .start-song p {display:none}
+  .start-song h2 {font-size:15px}
+  .save-state {font-size:11px;max-width:30%}
+}
+@media(max-width:760px) {
+  main,main:not(.expanded) {height:auto;min-height:100dvh;grid-template:52px 44px max(290px,42dvh) auto minmax(410px,52dvh) / 100%}
+  main.expanded {height:100dvh;grid-template-rows:52px 44px minmax(0,1fr);grid-template-columns:100%}
+  main header {gap:4px;padding-inline:8px}
+  header .brand {font-size:0;gap:0}
+  header .brand svg {width:27px}
+  .profile svg,.event-picker span,.event-picker svg:last-child,.views button svg {display:none}
+  header .event-picker {min-width:30px;border:0;padding:0 5px}
+  header .notes {padding-inline:4px}
+  header .settings,header .download {padding-inline:8px}
+  .inspector {grid-row:5;grid-column:1}
+  .story,.start-song {grid-column:1;grid-row:4}
+  .songbar {gap:7px;padding:0 9px}
+  .song-title {font-size:13px;gap:5px}
+  .song-title b {font-size:10px;padding:3px 5px}
+  .songbar button {font-size:12px}
+  .songbar .save-state {font-size:10px;max-width:30%;overflow-wrap:anywhere}
+  .songbar .secondary,.songbar .primary {padding-inline:8px;height:30px;min-height:30px;gap:4px}
+  .views button {padding-inline:9px}
+  .viewport .reset {bottom:9px;left:9px;font-size:0;gap:0;padding:7px}
+  .story {display:flex;flex-direction:column}
+  .strip {padding:9px 12px 4px;gap:5px}
+  .cue-description {padding:8px 12px 12px; border:0}
+  .cue-list {height:62px;flex:none}
+  .cue-description textarea {min-height:56px}
+  .cue-actions button {font-size:13px;min-height:34px}
+  .show-modal article {padding:20px}
+  .show-modal .song-entry button {padding-inline:4px}
+  .show-modal .song-pick {min-width:70px}
+}
